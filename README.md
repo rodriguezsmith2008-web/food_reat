@@ -43,24 +43,6 @@ Email: admin@test.com
 Password: 1234
 
 
-Estructura del proyecto
-
-src/
-├── screens/
-│   ├── LoginScreen.js       — Pantalla de inicio de sesión
-│   ├── RegisterScreen.js    — Pantalla de registro
-│   ├── HomeScreen.js        — Listado de productos
-│   └── DetailScreen.js      — Detalle de un producto
-├── components/
-│   └── ProductCard.js       — Tarjeta reutilizable de producto
-├── services/
-│   └── foodService.js       — Llamadas a la API TheMealDB
-├── data/
-     └── usuarios.js          — Lista de usuarios registrados
-
-Arquitectura y decisiones técnicas
-
-
 Navegación: React Navigation con Stack Navigator
 Estado: useState y useEffect para manejo de datos y ciclo de vida
 API: TheMealDB (gratuita, sin autenticación)
