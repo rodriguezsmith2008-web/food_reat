@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
-import { View, Text, FlatList, StyleSheet, ActivityIndicator } from 'react-native'
+import { View, Text, FlatList, StyleSheet, ActivityIndicator, TouchableOpacity } from 'react-native'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import { getComidas } from '../services/foodService'
 import { ProductCard } from '../components/ProductCard'
+import { carrito } from '../data/carrito'
 
 export const HomeScreen = () => {
 
@@ -34,7 +35,14 @@ export const HomeScreen = () => {
                         <Text style={estilos.saludo}>Hola, {usuario?.name} 👋</Text>
                         <Text style={estilos.subtitulo}>¿Qué quieres comer hoy?</Text>
                     </View>
-                    <Text style={estilos.emoji}>🍽️</Text>
+                    <TouchableOpacity onPress={() => navigation.navigate('Cart')} style={estilos.botonCarrito}>
+                        <Text style={estilos.emojiCarrito}>🛒</Text>
+                        {carrito.length > 0 && (
+                            <View style={estilos.badge}>
+                                <Text style={estilos.textoBadge}>{carrito.length}</Text>
+                            </View>
+                        )}
+                    </TouchableOpacity>
                 </View>
                 {cargando ? (
                     <View style={estilos.contenedorCarga}>
@@ -78,8 +86,6 @@ const estilos = StyleSheet.create({
         backgroundColor: '#FFFFFF',
         borderRadius: 44,
         overflow: 'hidden',
-        borderWidth: 8,
-        borderColor: '#1A1A1A',
     },
     notch: {
         width: 120,
@@ -109,8 +115,28 @@ const estilos = StyleSheet.create({
         color: '#9E9E9E',
         marginTop: 2,
     },
-    emoji: {
+    botonCarrito: {
+        position: 'relative',
+        padding: 4,
+    },
+    emojiCarrito: {
         fontSize: 28,
+    },
+    badge: {
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        backgroundColor: '#E53935',
+        borderRadius: 10,
+        width: 18,
+        height: 18,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    textoBadge: {
+        color: '#FFFFFF',
+        fontSize: 10,
+        fontWeight: '700',
     },
     lista: {
         padding: 20,

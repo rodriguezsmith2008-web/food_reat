@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { View, Text, Image, ScrollView, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import { getDetalle } from '../services/foodService'
+import { agregarAlCarrito } from '../data/carrito'
 
 export const DetailScreen = () => {
 
@@ -11,6 +12,7 @@ export const DetailScreen = () => {
 
     const [comida, setComida] = useState(null)
     const [cargando, setCargando] = useState(true)
+    const [agregado, setAgregado] = useState(false)
 
     useEffect(function() {
         getDetalle(id)
@@ -23,6 +25,12 @@ export const DetailScreen = () => {
                 setCargando(false)
             })
     }, [id])
+
+    const handleAgregar = () => {
+        agregarAlCarrito(comida)
+        setAgregado(true)
+        window.alert('Producto agregado al carrito')
+    }
 
     if (cargando) {
         return (
@@ -65,8 +73,19 @@ export const DetailScreen = () => {
                         <Text style={estilos.descripcion}>
                             {comida?.strInstructions?.slice(0, 220)}...
                         </Text>
-                        <TouchableOpacity style={estilos.boton}>
-                            <Text style={estilos.textoBoton}>Agregar al carrito 🛒</Text>
+                        <TouchableOpacity
+                            style={[estilos.boton, agregado && estilos.botonAgregado]}
+                            onPress={handleAgregar}
+                        >
+                            <Text style={estilos.textoBoton}>
+                                {agregado ? 'Agregado al carrito ✓' : 'Agregar al carrito 🛒'}
+                            </Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                            style={estilos.botonCarrito}
+                            onPress={() => navigation.navigate('Cart')}
+                        >
+                            <Text style={estilos.textoBotonCarrito}>Ver carrito</Text>
                         </TouchableOpacity>
                     </View>
                     <View style={estilos.barraInferior} />
@@ -89,8 +108,6 @@ const estilos = StyleSheet.create({
         backgroundColor: '#FFFFFF',
         borderRadius: 44,
         overflow: 'hidden',
-        borderWidth: 8,
-        borderColor: '#1A1A1A',
     },
     notch: {
         width: 120,
@@ -175,9 +192,25 @@ const estilos = StyleSheet.create({
         borderRadius: 12,
         padding: 16,
         alignItems: 'center',
+        marginBottom: 10,
+    },
+    botonAgregado: {
+        backgroundColor: '#4CAF50',
     },
     textoBoton: {
         color: '#FFFFFF',
+        fontSize: 15,
+        fontWeight: '600',
+    },
+    botonCarrito: {
+        borderRadius: 12,
+        padding: 16,
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: '#E0E0E0',
+    },
+    textoBotonCarrito: {
+        color: '#1A1A1A',
         fontSize: 15,
         fontWeight: '600',
     },
